@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-114621-FB47-HannaA379202BilateralReversionParity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write $A(x)=\\sum_{m\\ge 1}a(m)x^m\\in\\mathbb Q[[x]]$ with $a(1)=1$. Call $A$ a solution if it satisfies the following equation in the field of formal Laurent series $\\mathbb Q((x))$.\n$$\n\\frac1x=\\sum_{k\\in\\mathbb Z} A(x)^k\\bigl(A(x)^k+2\\bigr)^{k+1}.\n$$\n\nInterpret the bilateral sum coefficientwise. For each $j\\ge 0$, compute the coefficient of $x^{j-1}$ by summing the corresponding coefficients of the terms with $-j-2\\le k\\le j+2$. Terms with $k\\ge 0$ have lowest exponent $k$, and the term with $k=-r<0$ has lowest exponent $r^2-2r$. Thus the omitted terms have zero coefficient in that degree, and the sum has no terms of degree less than $-1$.\n\nShow that a solution exists and that, for every solution $A$ and every natural number $m>1$, the coefficient $a(m)$ is an even integer viewed in $\\mathbb Q$.",
+          "title": "Hanna’s bilateral reversion parity conjecture (OEIS A379202)",
+          "value": "The conjecture predicts divisibility by 2 for all coefficients after the linear term of a series defined by a bilateral Laurent equation."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{m\\ge 1}a(m)x^m\\in\\mathbb Q[[x]]$，且 $a(1)=1$。如果 $A$ 在形式 Laurent 级数域 $\\mathbb Q((x))$ 中满足下式，就称它为一个解。\n$$\n\\frac1x=\\sum_{k\\in\\mathbb Z} A(x)^k\\bigl(A(x)^k+2\\bigr)^{k+1}.\n$$\n\n双边和按系数定义。对每个 $j\\ge 0$，取 $-j-2\\le k\\le j+2$ 范围内各项的 $x^{j-1}$ 系数之和。$k\\ge 0$ 时该项的最低次数为 $k$，$k=-r<0$ 时为 $r^2-2r$。因此，略去的各项在所求次数的系数均为零，且双边和中没有次数低于 $-1$ 的项。\n\n证明这样的解存在，且对每个解 $A$ 和每个自然数 $m>1$，系数 $a(m)$ 都是嵌入 $\\mathbb Q$ 的偶整数。",
+          "title": "Hanna 的双边级数反演偶性猜想（OEIS A379202）",
+          "value": "这条猜想断言，由双边 Laurent 级数方程定义的级数，其一次项之后的所有系数均可被 2 整除。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A379202, Comments, “Conjecture: a(n) is even for n > 1.” See also Name and Formula (1) for the equation, and Offset and Example for the normalization.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A379202. TrureTuring’s fixed declaration D5.S1.Recurrence.Invariants.HannaBilateralReversionParity.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves existence and evenness for all normalized solutions at every index greater than 1.",
+        "revision": "45df38675fe81acfaa8a1ad850753705e60b4022",
+        "sha256": "16a870b26d3b05b16bb7df622b02b95bc5331b159e9acc02e1ec0bd5d267c3f7"
+      },
+      "state": "preparing",
+      "target_digest": "5b8a1eea9a0efdce922d1d48e989694fbfe8adddafc03127d621d639dc164b6a"
+    }
+  }
 }
