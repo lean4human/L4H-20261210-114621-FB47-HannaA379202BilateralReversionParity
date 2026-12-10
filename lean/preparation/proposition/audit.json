@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coefficient of degree zero is zero and the degree-one coefficient is one. The parity assertion starts strictly after degree one.",
+      "clause": "normalized-series",
+      "conclusion": "The normalization restricts each admissible solution to a series of order exactly one, as required for the stated Laurent equation.",
+      "definitions": "PowerSeries ℚ provides the coefficient family a(m). constantCoeff A = 0 and coeff 1 A = 1 express the positive-degree series with a(1)=1.",
+      "dependencies": "The only target import is Mathlib, which supplies PowerSeries, rational coefficients and the coefficient operations.",
+      "hypotheses": "OEIS A379202 Offset 1,2 and Example A(x)=x+4*x^2+... establish the zero constant term and unit linear coefficient.",
+      "nonvacuity": "A=X already satisfies the normalization alone. The separate existential conjunct asks for a normalized series satisfying the full equation.",
+      "quantifiers": "A ranges over rational power series with natural coefficient indices, and both normalization conditions belong to the solution predicate.",
+      "scope_and_credit": "Normalization is supported by the source Offset and Example at local lines 184 and 271. The fixed archive gives the same conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=-1 the second exponent is zero and the term is A⁻¹. At n=0 the term is the constant three. Negative powers are legal Laurent powers.",
+      "clause": "integer-laurent-summand",
+      "conclusion": "The Lean summand reproduces both factors of OEIS Formula (1), including the plus sign, fixed parameter two and exponent n+1.",
+      "definitions": "The factors are A to the signed power n and the sum A to that same power plus rational two, raised to the signed power n+1.",
+      "dependencies": "Mathlib provides the coercion from PowerSeries ℚ into LaurentSeries ℚ and signed powers in the Laurent field.",
+      "hypotheses": "For each normalized series A, its order is one. For n<0, A^n+2 has order n. For n>0 its constant term is two, and for n=0 it is three.",
+      "nonvacuity": "Normalization ensures A is nonzero and A^n+2 is nonzero for every integer n, so the Laurent inverses in the summand are meaningful.",
+      "quantifiers": "The summand has an integer index n : ℤ, corresponding to k ranging over all integers in the source equation.",
+      "scope_and_credit": "Hanna supplied the equation in A379202 Name and Formula (1). The frozen summand matches the fixed upstream term definition at lines 86–88.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=0 the finite interval is [−2,2] and the requested degree is −1. The negative order formula has minimum −1 at r=1, so all degrees below −1 vanish.",
+      "clause": "coefficientwise-bilateral-sum",
+      "conclusion": "For n≥j+3 the order is above j−1. For n=−r with r≥j+3, r(r−2)≥(j+3)(j+1)>j−1. Every omitted coefficient is zero.",
+      "definitions": "HahnSeries.ofPowerSeries embeds the constructed nonnegative coefficient sequence. Multiplication by HahnSeries.single (−1) 1 shifts each degree down by one.",
+      "dependencies": "Finset.Icc, PowerSeries.mk, HahnSeries.ofPowerSeries and the coefficient map come from Mathlib. The pinned owner records outside_window and literal_finite_window.",
+      "hypotheses": "For normalized A, a term with n≥0 has order n and a term n=−r with r≥1 has order r²−2r, as documented in the pinned bilateralSum definition.",
+      "nonvacuity": "Every requested coefficient is a finite sum and the lower support bound is uniform. The shifted power series therefore defines an actual Laurent series for normalized A.",
+      "quantifiers": "Each natural j indexes degree j−1 and the finite sum traverses every integer n in the inclusive interval [−j−2,j+2].",
+      "scope_and_credit": "The coefficientwise convention is the literal interpretation of the bilateral sum in Formula (1), elaborated in the dossier and upstream lines 90–96.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Laurent field includes degree −1, which is required for 1/x and the summand indexed by −1. Coefficients below −1 vanish on both sides.",
+      "clause": "laurent-equation",
+      "conclusion": "The left side is precisely the inverse of X and the right side is the coefficientwise bilateral sum of the literal signed-power terms.",
+      "definitions": "X is the formal variable in PowerSeries ℚ, its image lies in LaurentSeries ℚ, and its multiplicative inverse is the source quantity 1/x.",
+      "dependencies": "Mathlib provides LaurentSeries ℚ, X, coercion and inversion. The registered statement uses the same IsGF definition as upstream lines 98–102.",
+      "hypotheses": "The two normalization equations and this Laurent equality are conjoined in hannaA379202IsGF, giving the entire definition of solution.",
+      "nonvacuity": "The explicit existence conjunct demands at least one normalized solution to the Laurent equality, so the parity statement cannot hold solely by an empty solution class.",
+      "quantifiers": "The equation is a predicate on each rational power series A, and the subsequent universal parity claim applies to every series satisfying it.",
+      "scope_and_credit": "Formula (1) and the Name line present this exact equation. The target specializes to the parameter two and uses formal Laurent equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero series or a series with a different linear coefficient cannot witness existence. A finite list of initial coefficients also cannot discharge the full equality.",
+      "clause": "normalized-solution-exists",
+      "conclusion": "The first conjunct requires existence of a genuine normalized solution, making explicit the existence presupposed by the generating-function description.",
+      "definitions": "hannaA379202IsGF combines both prescribed coefficients with the exact Laurent-series equation; a witness must satisfy all three conditions.",
+      "dependencies": "The fixed upstream claim and result contain the identical existential conjunct, with rationalA_isGF used in result at lines 575–576.",
+      "hypotheses": "No supplementary hypotheses restrict the existential statement. The original generating-function example specifies the normalization expected of the series.",
+      "nonvacuity": "Existence is itself a proof obligation, so the universal parity property covers a nonempty class when the full target is established.",
+      "quantifiers": "There is an existential quantifier over PowerSeries ℚ, with the complete normalized solution predicate as its body.",
+      "scope_and_credit": "The OEIS wording explicitly conjectures parity, while the existence conjunct formalizes its generating-function presupposition in the fixed team claim. Uniqueness is outside the frozen goal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound excludes n=0 and n=1, where normalization already fixes the constant and linear coefficients. The first index tested by parity is n=2.",
+      "clause": "universal-even-coefficients",
+      "conclusion": "Each coefficient after the linear term equals an even integer in ℚ. This proves the positive parity conjecture for every admissible normalized solution.",
+      "definitions": "coeff n A denotes the rational coefficient a(n). The integer witness is cast into ℚ by the equality, while Even z imposes divisibility by two in ℤ.",
+      "dependencies": "PowerSeries.coeff and Even on ℤ are from Mathlib. The pinned result proves the identical universal conjunct using solution_unique and integralA_even at lines 577–579.",
+      "hypotheses": "The only assumption on A is hannaA379202IsGF A and the only index restriction is 1<n. Integrality is established as a conclusion for each eligible coefficient.",
+      "nonvacuity": "The existential conjunct supplies a solution and the index domain is nonempty, for example n=2. The conclusion includes integer witnesses for all eligible indices.",
+      "quantifiers": "The order is universal over all normalized solutions, universal over natural n with n>1, then existential over an integer witness z for that coefficient.",
+      "scope_and_credit": "This is the conjecture in A379202 Comments line 202, attributed to Paul D. Hanna. The fixed team proof settles evenness for c=2; the separate A028309 observation and parameter extension have distinct scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d385d2f29e13586e78bc5b47b284d9ea66b2d9014b3ce1e57e8daf4e0786fe7",
+  "repository": "lean4human/L4H-20261210-114621-FB47-HannaA379202BilateralReversionParity",
+  "reviewer_operation": "site-review-4RMRGSe_z6fNLOZUn7Juzl8c7Z-Mt4mp9ws9Zdc6KDs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen OEIS entry was checked across Name, sequence data, Offset, all Comments, Formula (1)–(5), Example, program, cross-references and Author. Name and Formula (1) define the equation, Offset and Example fix the normalization, and the explicit parity conjecture in Comments is completely captured by the normalized universal coefficient condition. The README adds an explicit existential obligation consistent with the generating-function presentation and the registered fixed claim. Both translations preserve these boundaries. Comments line 204 is a separate tentative mod-four observation on A028309 indices, and the dossier Triage line 136 proposes an arbitrary-even-c extension. They carry independent coordinates and neither belongs to the frozen c=2 parity obligation. The first Comments line asserts a related identity, and the remaining numbered formulas and examples are presented as identities and data. The proof direction is affirmative and its attribution is to the pinned TrureTuring result.",
+  "source_digest": "16a870b26d3b05b16bb7df622b02b95bc5331b159e9acc02e1ec0bd5d267c3f7",
+  "target_id": "proposition"
+}
