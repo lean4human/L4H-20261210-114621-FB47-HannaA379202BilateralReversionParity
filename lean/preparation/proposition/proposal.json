@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $A(x)=\\sum_{m\\ge 1}a(m)x^m\\in\\mathbb Q[[x]]$ with $a(1)=1$.",
+      "id": "normalized-series",
+      "lean_fragment": "def hannaA379202IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)^k\\bigl(A(x)^k+2\\bigr)^{k+1}",
+      "id": "integer-laurent-summand",
+      "lean_fragment": "(A : LaurentSeries ℚ) ^ n * ((A : LaurentSeries ℚ) ^ n + 2) ^ (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Interpret the bilateral sum coefficientwise. For each $j\\ge 0$, compute the coefficient of $x^{j-1}$ by summing the corresponding coefficients of the terms with $-j-2\\le k\\le j+2$. Terms with $k\\ge 0$ have lowest exponent $k$, and the term with $k=-r<0$ has lowest exponent $r^2-2r$. Thus the omitted terms have zero coefficient in that degree, and the sum has no terms of degree less than $-1$.",
+      "id": "coefficientwise-bilateral-sum",
+      "lean_fragment": "noncomputable def hannaA379202BilateralSum (A : PowerSeries ℚ) : LaurentSeries ℚ :=\n  HahnSeries.single (-1 : ℤ) (1 : ℚ) *\n    HahnSeries.ofPowerSeries ℤ ℚ\n      (mk fun j => ∑ n ∈ Finset.Icc (-(j : ℤ) - 2) ((j : ℤ) + 2),\n        (hannaA379202Term A n).coeff ((j : ℤ) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $A$ a solution if it satisfies the following equation in the field of formal Laurent series $\\mathbb Q((x))$.\n$$\n\\frac1x=\\sum_{k\\in\\mathbb Z} A(x)^k\\bigl(A(x)^k+2\\bigr)^{k+1}.\n$$",
+      "id": "laurent-equation",
+      "lean_fragment": "((X : PowerSeries ℚ) : LaurentSeries ℚ)⁻¹ = hannaA379202BilateralSum A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that a solution exists",
+      "id": "normalized-solution-exists",
+      "lean_fragment": "(∃ A, hannaA379202IsGF A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every solution $A$ and every natural number $m>1$, the coefficient $a(m)$ is an even integer viewed in $\\mathbb Q$.",
+      "id": "universal-even-coefficients",
+      "lean_fragment": "∀ A, hannaA379202IsGF A → ∀ n : ℕ, 1 < n → ∃ z : ℤ, coeff n A = z ∧ Even z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45df38675fe81acfaa8a1ad850753705e60b4022",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition explicitly requires a normalized rational formal solution and proves that every such solution has an embedded even integer coefficient at each natural index greater than one. The finite coefficient window retains the complete bilateral sum.",
+      "credit": "Paul D. Hanna is the author attributed in OEIS A379202, dated December 20, 2024 in its Author field. The exact insertion date of the conjecture comment remains unspecified. TrureTuring supplies the fixed complete proof via HannaBilateralReversionParity.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The OEIS entry A379202 defines a series by a bilateral formal Laurent equation and asks whether every coefficient after its linear term is even. Coefficientwise summation gives a precise meaning to the signed-index expression and its unique possible negative degree.",
+      "statement": "Write $A(x)=\\sum_{m\\ge 1}a(m)x^m\\in\\mathbb Q[[x]]$ with $a(1)=1$. Call $A$ a solution if it satisfies the following equation in the field of formal Laurent series $\\mathbb Q((x))$.\n$$\n\\frac1x=\\sum_{k\\in\\mathbb Z} A(x)^k\\bigl(A(x)^k+2\\bigr)^{k+1}.\n$$\n\nInterpret the bilateral sum coefficientwise. For each $j\\ge 0$, compute the coefficient of $x^{j-1}$ by summing the corresponding coefficients of the terms with $-j-2\\le k\\le j+2$. Terms with $k\\ge 0$ have lowest exponent $k$, and the term with $k=-r<0$ has lowest exponent $r^2-2r$. Thus the omitted terms have zero coefficient in that degree, and the sum has no terms of degree less than $-1$.\n\nShow that a solution exists and that, for every solution $A$ and every natural number $m>1$, the coefficient $a(m)$ is an even integer viewed in $\\mathbb Q$.",
+      "title": "Hanna’s bilateral reversion parity conjecture (OEIS A379202)"
+    },
+    "zh": {
+      "contribution": "冻结命题明确要求归一化有理形式级数解存在，并要求每个这样的解在所有大于一的自然数下标上都有嵌入有理数域的偶整数系数。有限窗口保留双边和在各次数上的全部贡献。",
+      "credit": "原始猜想归于 Paul D. Hanna 的 OEIS A379202。条目作者栏标注 2024 年 12 月 20 日，猜想评论的具体加入日期未单独给出。完整形式化证明归于 TrureTuring 的固定声明 HannaBilateralReversionParity.result，提交为 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "OEIS A379202 用双边形式 Laurent 等式定义生成级数，并猜想一次项之后的所有系数都是偶数。按系数取有限整数窗口，可以严格解释含负指数的双边求和。",
+      "statement": "设 $A(x)=\\sum_{m\\ge 1}a(m)x^m\\in\\mathbb Q[[x]]$，且 $a(1)=1$。如果 $A$ 在形式 Laurent 级数域 $\\mathbb Q((x))$ 中满足下式，就称它为一个解。\n$$\n\\frac1x=\\sum_{k\\in\\mathbb Z} A(x)^k\\bigl(A(x)^k+2\\bigr)^{k+1}.\n$$\n\n双边和按系数定义。对每个 $j\\ge 0$，取 $-j-2\\le k\\le j+2$ 范围内各项的 $x^{j-1}$ 系数之和。$k\\ge 0$ 时该项的最低次数为 $k$，$k=-r<0$ 时为 $r^2-2r$。因此，略去的各项在所求次数的系数均为零，且双边和中没有次数低于 $-1$ 的项。\n\n证明这样的解存在，且对每个解 $A$ 和每个自然数 $m>1$，系数 $a(m)$ 都是嵌入 $\\mathbb Q$ 的偶整数。",
+      "title": "Hanna 的双边级数反演偶性猜想（OEIS A379202）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114621-FB47-HannaA379202BilateralReversionParity",
+  "review_scope": {
+    "boundary_cases": "The linear term is fixed at one and excluded by the strict parity bound. At j=0 the window contains −1 and handles the pole of order one. The order estimates show all degrees below −1 and all terms outside each coefficient window contribute zero.",
+    "correspondence": {
+      "conclusion": "A normalized solution exists and every normalized solution has, at every natural index greater than one, a rational coefficient equal to an even integer witness.",
+      "correspondence": "The frozen target and pinned upstream definitions term, bilateralSum, IsGF and claim match after only declaration renaming and whitespace normalization. Both language statements and assumptions have the same formulas and match the source.",
+      "definitions": "Use PowerSeries ℚ for A, LaurentSeries ℚ for its signed powers and the coefficientwise sum, and hannaA379202IsGF for the conjunction of normalization and Laurent equality.",
+      "hypotheses": "A has zero constant coefficient and coefficient one at degree one, satisfies Formula (1), and the parity index is a natural number strictly greater than one.",
+      "reviewer": "site-review-4RMRGSe_z6fNLOZUn7Juzl8c7Z-Mt4mp9ws9Zdc6KDs",
+      "scope": "The requested statement is Hanna’s parity conjecture for the fixed parameter two, with existence explicit. The tentative residue-two modulo-four observation at A028309 indices and the dossier’s arbitrary-even-parameter extension are separate candidates.",
+      "source_statement": "OEIS A379202 Name and Formula (1) give the bilateral equation, Offset and Example establish normalization, and Comments line 202 asks for evenness for n>1. The frozen README records all these conditions and makes solution existence explicit."
+    },
+    "dependencies": "The target imports Mathlib. The fixed proof uses the registered upstream result at 1161e97e2525bf5f234321685d4420c8c52f30a4 with the exact definition bodies checked against the frozen target. Proof elaboration and dependency verification are assigned to the service and topic repository CI.",
+    "domains": "Rational formal power series have natural degree indices. Their Laurent images support signed powers and integer degrees. Summand indices are integers, coefficient-window indices are natural, and parity witnesses are integers.",
+    "nonvacuity": "The target explicitly conjoins existence of a normalized solution with universal coefficient parity. The index class starts at n=2 and cannot be empty. All inversions in the summands are well-defined under the normalization.",
+    "preparer": "site-publication-45df38675fe81acfaa8a1ad850753705e60b4022",
+    "reviewer": "site-review-4RMRGSe_z6fNLOZUn7Juzl8c7Z-Mt4mp9ws9Zdc6KDs",
+    "source_sha256": "16a870b26d3b05b16bb7df622b02b95bc5331b159e9acc02e1ec0bd5d267c3f7",
+    "target_digest": "5b8a1eea9a0efdce922d1d48e989694fbfe8adddafc03127d621d639dc164b6a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A379202, Comments, “Conjecture: a(n) is even for n > 1.” See also Name and Formula (1) for the equation, and Offset and Example for the normalization.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture in OEIS A379202. TrureTuring’s fixed declaration D5.S1.Recurrence.Invariants.HannaBilateralReversionParity.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves existence and evenness for all normalized solutions at every index greater than 1.",
+    "revision": "45df38675fe81acfaa8a1ad850753705e60b4022",
+    "sha256": "16a870b26d3b05b16bb7df622b02b95bc5331b159e9acc02e1ec0bd5d267c3f7"
+  },
+  "source_digest": "16a870b26d3b05b16bb7df622b02b95bc5331b159e9acc02e1ec0bd5d267c3f7",
+  "sources": {
+    "README.md": {
+      "sha256": "16a870b26d3b05b16bb7df622b02b95bc5331b159e9acc02e1ec0bd5d267c3f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen PowerSeries\n\nnoncomputable def hannaA379202Term (A : PowerSeries ℚ) (n : ℤ) : LaurentSeries ℚ :=\n  (A : LaurentSeries ℚ) ^ n * ((A : LaurentSeries ℚ) ^ n + 2) ^ (n + 1)\n\nnoncomputable def hannaA379202BilateralSum (A : PowerSeries ℚ) : LaurentSeries ℚ :=\n  HahnSeries.single (-1 : ℤ) (1 : ℚ) *\n    HahnSeries.ofPowerSeries ℤ ℚ\n      (mk fun j => ∑ n ∈ Finset.Icc (-(j : ℤ) - 2) ((j : ℤ) + 2),\n        (hannaA379202Term A n).coeff ((j : ℤ) - 1))\n\ndef hannaA379202IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    ((X : PowerSeries ℚ) : LaurentSeries ℚ)⁻¹ = hannaA379202BilateralSum A\n\ndef wishpool_target_prop : Prop :=\n  (∃ A, hannaA379202IsGF A) ∧\n    ∀ A, hannaA379202IsGF A → ∀ n : ℕ, 1 < n → ∃ z : ℤ, coeff n A = z ∧ Even z\n",
+    "state": "preparing",
+    "target_digest": "5b8a1eea9a0efdce922d1d48e989694fbfe8adddafc03127d621d639dc164b6a"
+  },
+  "target_id": "proposition"
+}
