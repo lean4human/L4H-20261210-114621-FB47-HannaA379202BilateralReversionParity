@@ -24,6 +24,30 @@
           "value": "这条猜想断言，由双边 Laurent 级数方程定义的级数，其一次项之后的所有系数均可被 2 整除。"
         }
       },
+      "review": {
+        "boundary_cases": "The linear term is fixed at one and excluded by the strict parity bound. At j=0 the window contains −1 and handles the pole of order one. The order estimates show all degrees below −1 and all terms outside each coefficient window contribute zero.",
+        "correspondence": {
+          "conclusion": "A normalized solution exists and every normalized solution has, at every natural index greater than one, a rational coefficient equal to an even integer witness.",
+          "correspondence": "The frozen target and pinned upstream definitions term, bilateralSum, IsGF and claim match after only declaration renaming and whitespace normalization. Both language statements and assumptions have the same formulas and match the source.",
+          "definitions": "Use PowerSeries ℚ for A, LaurentSeries ℚ for its signed powers and the coefficientwise sum, and hannaA379202IsGF for the conjunction of normalization and Laurent equality.",
+          "hypotheses": "A has zero constant coefficient and coefficient one at degree one, satisfies Formula (1), and the parity index is a natural number strictly greater than one.",
+          "reviewer": "site-review-4RMRGSe_z6fNLOZUn7Juzl8c7Z-Mt4mp9ws9Zdc6KDs",
+          "scope": "The requested statement is Hanna’s parity conjecture for the fixed parameter two, with existence explicit. The tentative residue-two modulo-four observation at A028309 indices and the dossier’s arbitrary-even-parameter extension are separate candidates.",
+          "source_statement": "OEIS A379202 Name and Formula (1) give the bilateral equation, Offset and Example establish normalization, and Comments line 202 asks for evenness for n>1. The frozen README records all these conditions and makes solution existence explicit."
+        },
+        "dependencies": "The target imports Mathlib. The fixed proof uses the registered upstream result at 1161e97e2525bf5f234321685d4420c8c52f30a4 with the exact definition bodies checked against the frozen target. Proof elaboration and dependency verification are assigned to the service and topic repository CI.",
+        "domains": "Rational formal power series have natural degree indices. Their Laurent images support signed powers and integer degrees. Summand indices are integers, coefficient-window indices are natural, and parity witnesses are integers.",
+        "evidence": {
+          "audit_sha256": "1d605a0327441cc9cd1fc9a98f06165410ee5fe6646ff9de3605356aa05b4d78",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d385d2f29e13586e78bc5b47b284d9ea66b2d9014b3ce1e57e8daf4e0786fe7"
+        },
+        "nonvacuity": "The target explicitly conjoins existence of a normalized solution with universal coefficient parity. The index class starts at n=2 and cannot be empty. All inversions in the summands are well-defined under the normalization.",
+        "preparer": "site-publication-45df38675fe81acfaa8a1ad850753705e60b4022",
+        "reviewer": "site-review-4RMRGSe_z6fNLOZUn7Juzl8c7Z-Mt4mp9ws9Zdc6KDs",
+        "source_sha256": "16a870b26d3b05b16bb7df622b02b95bc5331b159e9acc02e1ec0bd5d267c3f7",
+        "target_digest": "5b8a1eea9a0efdce922d1d48e989694fbfe8adddafc03127d621d639dc164b6a"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "45df38675fe81acfaa8a1ad850753705e60b4022",
         "sha256": "16a870b26d3b05b16bb7df622b02b95bc5331b159e9acc02e1ec0bd5d267c3f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b8a1eea9a0efdce922d1d48e989694fbfe8adddafc03127d621d639dc164b6a"
     }
   }
